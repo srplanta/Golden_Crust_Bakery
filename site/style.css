@@ -1,0 +1,53 @@
+body {
+    margin: 0;
+
+}
+
+.site-header {
+    background-color: brown;
+    color: beige;
+    padding: 1rem;
+    justify-items: center;
+}
+
+.navbar-container {
+    width: 80%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* border: 1px solid; */
+    /* gap: 5rem; */
+}
+.logo{
+    font-family: 'Unbounded', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: aliceblue;
+    padding: 1rem;
+    border: 1px solid brown;
+}
+.logo:hover{
+    border: 1px solid;
+    border-radius: 2rem;
+}
+.nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+}
+.nav a{
+    color: aliceblue;
+    text-decoration: none;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    border: 1px solid;
+    border-radius: 2rem;
+    padding: 1rem;
+}
+
+.nav a:hover{
+    background-color: aliceblue;
+    color: brown;
+}
