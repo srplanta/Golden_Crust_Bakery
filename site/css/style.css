@@ -121,11 +121,19 @@ body {
     padding-top: 1rem;
 }
 
+.delivery-hours{
+    /* display: flex; */
+    gap: 1rem;
+    align-items: center;
+}
 .featured-items {
     background-color: brown;
     color: beige;
     padding: 1rem;
-    justify-items: center;
+    justify-content: center;
+}
+.featured-items-container{
+
 }
 
 .grid {
@@ -133,11 +141,13 @@ body {
     grid-template-columns: 1fr 1fr 1fr;
     gap: 1rem;
     align-items: center;
+    width: 80%;
 }
 
 .card{
-    
+    text-align: center;
+    border: 1px solid;
 }
 .product-image {
-    width: 300px;
+    width: 100%;
 }
