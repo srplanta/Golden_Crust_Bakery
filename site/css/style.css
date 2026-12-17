@@ -121,19 +121,34 @@ body {
     padding-top: 1rem;
 }
 
-.delivery-hours{
-    /* display: flex; */
-    gap: 1rem;
-    align-items: center;
+.delivery-hours {
+    background-color: brown;
+    color: beige;
+    padding: 1rem;
+    /* width: 50%; */
+    font-family: 'Inter', 'Unbounded', sans-serif;
+    text-align: center;
+    /* border: 1px solid; */
 }
+.wrapper{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    width: 50%;
+    /* border: 1px solid; */
+    justify-self: center;
+}
+
 .featured-items {
     background-color: brown;
     color: beige;
     padding: 1rem;
     justify-content: center;
 }
-.featured-items-container{
 
+.featured-items-container {
+    border: 1px solid;
+    width: 80%;
 }
 
 .grid {
@@ -144,10 +159,11 @@ body {
     width: 80%;
 }
 
-.card{
+.card {
     text-align: center;
     border: 1px solid;
 }
+
 .product-image {
     width: 100%;
 }
