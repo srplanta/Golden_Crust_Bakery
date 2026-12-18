@@ -159,7 +159,7 @@ body {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 3rem;
-    align-items:start;
+    align-items: start;
     /* width: 80%; */
     margin-top: 2rem;
 }
@@ -230,32 +230,47 @@ body {
     color: beige;
     /* padding: 1rem 0rem; */
 }
-.footer-column li{
+
+.footer-column li {
     margin: .5rem 0 0 0;
 }
-.footer-bottom{
+
+.footer-bottom {
     justify-self: center;
 }
 
-.page-banner{
+.page-banner {
     background-color: brown;
     color: beige;
     padding: 1rem;
     justify-items: center;
 }
 
-.banner-container{
+.banner-container {
     font-family: 'Inter', 'Unbounded', sans-serif;
     text-align: center;
 }
-.categories{
+
+.categories {
     display: flex;
-    justify-content:space-around;
+    justify-content: space-around;
 }
-.pill{
+
+.pill {
     text-decoration: none;
     color: beige;
     border: 1px solid;
     padding: .5rem 1rem;
     border-radius: 1rem;
+}
+
+@media (max-width: 480px) {
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 3rem;
+        align-items: start;
+        /* width: 80%; */
+        margin-top: 2rem;
+    }
 }
