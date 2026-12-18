@@ -14,10 +14,10 @@
 <body>
     <header class="site-header">
         <div class="navbar-container">
-            <a href="./index.html" class="logo">Golden Crust Bakery</a>
+            <a href="./index.php" class="logo">Golden Crust Bakery</a>
             <nav class="nav">
-                <a href="./index.html" class="nav-link">Home</a>
-                <a href="./menu.html" class="nav-link">Menu</a>
+                <a href="./index.php" class="nav-link">Home</a>
+                <a href="./menu.php" class="nav-link">Menu</a>
                 <!-- <a href="#" class="nav-link">Dummy Link</a> -->
             </nav>
         </div>
@@ -48,7 +48,7 @@
                     </div>
                     <div class="card-footer">
                         <span class="price">Rs. 2,200</span>
-                        <a href="booking.html" class="card-link">Order Now</a>
+                        <a href="booking.php" class="card-link">Order Now</a>
                     </div>
                 </div>
                 <div class="card">
@@ -60,7 +60,7 @@
                     </div>
                     <div class="card-footer">
                         <span class="price">Rs. 1,800</span>
-                        <a href="booking.html" class="card-link">Order Now</a>
+                        <a href="booking.php" class="card-link">Order Now</a>
                     </div>
                 </div>
                 <div class="card">
@@ -72,7 +72,7 @@
                     </div>
                     <div class="card-footer">
                         <span class="price">Rs. 2,500</span>
-                        <a href="booking.html" class="card-link">Order Now</a>
+                        <a href="booking.php" class="card-link">Order Now</a>
                     </div>
                 </div>
             </div>
@@ -91,7 +91,7 @@
                     </div>
                     <div class="card-footer">
                         <span class="price">Rs. 220</span>
-                        <a href="booking.html" class="card-link">Order Now</a>
+                        <a href="booking.php" class="card-link">Order Now</a>
                     </div>
                 </div>
                 <div class="card">
@@ -103,7 +103,7 @@
                     </div>
                     <div class="card-footer">
                         <span class="price">Rs. 300</span>
-                        <a href="booking.html" class="card-link">Order Now</a>
+                        <a href="booking.php" class="card-link">Order Now</a>
                     </div>
                 </div>
                 <div class="card">
@@ -115,7 +115,7 @@
                     </div>
                     <div class="card-footer">
                         <span class="price">Rs. 850</span>
-                        <a href="booking.html" class="card-link">Order Now</a>
+                        <a href="booking.php" class="card-link">Order Now</a>
                     </div>
                 </div>
             </div>
@@ -134,7 +134,7 @@
                     </div>
                     <div class="card-footer">
                         <span class="price">Rs. 450</span>
-                        <a href="booking.html" class="card-link">Order Now</a>
+                        <a href="booking.php" class="card-link">Order Now</a>
                     </div>
                 </div>
                 <div class="card">
@@ -147,7 +147,7 @@
                     </div>
                     <div class="card-footer">
                         <span class="price">Rs. 600</span>
-                        <a href="booking.html" class="card-link">Order Now</a>
+                        <a href="booking.php" class="card-link">Order Now</a>
                     </div>
                 </div>
                 <div class="card">
@@ -160,7 +160,7 @@
                     </div>
                     <div class="card-footer">
                         <span class="price">Rs. 500</span>
-                        <a href="booking.html" class="card-link">Order Now</a>
+                        <a href="booking.php" class="card-link">Order Now</a>
                     </div>
                 </div>
             </div>
@@ -176,9 +176,9 @@
             <div class="footer-column">
                 <h4>Quick links</h4>
                 <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="menu.html">Menu</a></li>
-                    <li><a href="booking.html">Book an Order</a></li>
+                    <li><a href="index.php">Home</a></li>
+                    <li><a href="menu.php">Menu</a></li>
+                    <li><a href="booking.php">Book an Order</a></li>
                 </ul>
             </div>
             <div class="footer-column">
