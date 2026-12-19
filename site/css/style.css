@@ -1,3 +1,9 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
 
@@ -264,6 +270,59 @@ body {
     border-radius: 1rem;
 }
 
+.form-container {
+    background-color: brown;
+    color: beige;
+    padding: 1rem;
+    justify-items: center;
+}
+
+.booking-form {
+    font-family: 'Inter', 'Unbounded', sans-serif;
+    /* text-align: center; */
+    width: 60%;
+    /* border: 1px solid; */
+}
+
+.form-group {
+    display: flex;
+    gap: 2rem;
+    justify-content: space-between;
+    padding: 1rem;
+    align-items: center;
+}
+
+.control-label {
+    width: 30%;
+}
+
+.control-group {
+    width: 70%;
+}
+
+.form-control {
+    width: 100%;
+    box-shadow: 0 0 5px white;
+    border-radius: 5px;
+    border: 0;
+    background-color: brown;
+    padding: .7rem;
+    font-family: 'Inter', 'Unbounded', sans-serif;
+    color: beige;
+    /* font-size: 1.2rem; */
+}
+
+/* select {
+    width: 100%;
+} */
+
+.btn:hover {
+    /* cursor: hand; */
+    color: brown;
+    background-color: beige;
+}
+
+
 @media (max-width: 480px) {
     :root {
         font-size: .9rem;
@@ -324,5 +383,23 @@ body {
 
     .footer-bottom {
         text-align: center;
+    }
+
+    .booking-form {
+        width: 100%;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        padding: .5rem;
+    }
+
+    .control-label {
+        width: 100%;
+    }
+
+    .control-group {
+        width: 100%;
     }
 }

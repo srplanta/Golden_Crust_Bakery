@@ -33,7 +33,7 @@
                     menu, book your order online, and we will deliver it fresh to your home in Rawalpindi.</p>
                 <div class="hero-actions">
                     <a href="./menu.php" class="hero-btn">Explore More</a>
-                    <a href="#" class="hero-btn">Book an Order</a>
+                    <a href="./bookings.php" class="hero-btn">Book an Order</a>
                 </div>
                 <p class="hero-footer">Same-day delivery - Baked fresh daily</p>
             </div>
@@ -67,7 +67,7 @@
                     <!-- <hr> -->
                     <div class="card-footer">
                         <span class="price">Rs. 2,200</span>
-                        <a href="booking.php" class="card-link">Order Now</a>
+                        <a href="./bookings.php" class="card-link">Order Now</a>
                     </div>
                 </div>
                 <div class="card">
@@ -79,7 +79,7 @@
                     </div>
                     <div class="card-footer">
                         <span class="price">Rs. 850</span>
-                        <a href="booking.php" class="card-link">Order Now</a>
+                        <a href="./bookings.php" class="card-link">Order Now</a>
                     </div>
                 </div>
                 <div class="card">
@@ -92,7 +92,7 @@
                     </div>
                     <div class="card-footer">
                         <span class="price">Rs. 450</span>
-                        <a href="booking.php" class="card-link">Order Now</a>
+                        <a href="./bookings.php" class="card-link">Order Now</a>
                     </div>
                 </div>
             </div>
@@ -112,7 +112,7 @@
                 <ul>
                     <li><a href="index.php">Home</a></li>
                     <li><a href="menu.php">Menu</a></li>
-                    <li><a href="booking.php">Book an Order</a></li>
+                    <li><a href="./bookings.php">Book an Order</a></li>
                 </ul>
             </div>
             <div class="footer-column">
