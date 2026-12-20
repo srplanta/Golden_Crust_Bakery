@@ -1,4 +1,9 @@
 <?php
+
+session_start();
+date_default_timezone_set("Asia/Karachi");
+include "db.php";
+
 $name = "";
 $phone = "";
 $address = "";
@@ -80,6 +85,32 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $errors["delivery_date"] = "We take bookings up to 7 days ahead.";
         }
     }
+
+    // --------------------------------------------------------
+    // =================== save to database code ==============
+    // --------------------------------------------------------
+    if (count($errors) == 0) {
+        $sql = "insert into tbl_bookings
+            (customer_name, phone, delivery_address, product, quantity, delivery_date, note)
+            values
+            (:name, :phone, :address, :product, :quantity, :delivery_date, :note)";
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute(array(
+            ":name"  => $name,
+            ":phone"    => $phone,
+            ":address"  => $address,
+            ":product"  => $product,
+            ":quantity" => (int)$quantity,
+            ":delivery_date"    => $delivery_date,
+            ":note" => ($note == "" ? null : $note)
+        ));
+
+        // echo "Saved! Order number: " . $pdo->lastInsertId();
+        $_SESSION["order_id"] = $pdo->lastInsertId();
+        header("Location: confirmation.php");
+        exit;
+    }
 }
 ?>
 
@@ -121,7 +152,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     </section>
 
     <section class="form-container">
-        <?php
+        <!-- <?php
 if ($_SERVER["REQUEST_METHOD"] == "POST") {?>
         <p>Name: [<?php echo $name; ?>]</p>
         <p>Phone: [<?php echo $phone; ?>]</p>
@@ -130,7 +161,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {?>
         <p>Quantity: [<?php echo $quantity; ?>]</p>
         <p>Delivery Date: [<?php echo $delivery_date; ?>]</p>
         <p>Note: [<?php echo $note; ?>]</p>
-        <?php  }?>
+        <?php  }?> -->
         <form action="./bookings.php" method="post" class="booking-form">
             <div class="form-group">
                 <label for="name" class="control-label">Full Name</label>

@@ -6,7 +6,7 @@
 
 body {
     margin: 0;
-
+    background-color: brown;
 }
 
 .site-header {
@@ -138,10 +138,10 @@ body {
 }
 
 .wrapper {
-    display: flex;
+    /* display: flex; */
     align-items: center;
     justify-content: space-around;
-    width: 50%;
+    /* width: 50%; */
     /* border: 1px solid; */
     justify-self: center;
 }
