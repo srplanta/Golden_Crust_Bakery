@@ -322,6 +322,14 @@ body {
     background-color: beige;
 }
 
+.error {
+    display: block;
+    color: yellow;
+    font-size: .9rem;
+    margin-top: .3rem;
+}
+
+/* *===============================================* */
 
 @media (max-width: 480px) {
     :root {

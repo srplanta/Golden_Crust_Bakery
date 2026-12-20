@@ -1,3 +1,88 @@
+<?php
+$name = "";
+$phone = "";
+$address = "";
+$product = "";
+$quantity = "";
+$delivery_date = "";
+$note = "";
+$errors = array();
+
+// helper function
+function keep_text(string $text)
+{
+    return htmlspecialchars($text, ENT_QUOTES, "utf-8");
+}
+
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = trim($_POST["name"] ?? "");
+    $phone = trim($_POST["phone"] ?? "");
+    $address = trim($_POST["address"] ?? "");
+    $product = trim($_POST["product"] ?? "");
+    $quantity = trim($_POST["quantity"] ?? "");
+    $delivery_date = trim($_POST["delivery_date"] ?? "");
+    $note = trim($_POST["note"] ?? "");
+    // --------------------------------------
+
+    // check errors
+    // check errors in name field
+    if ($name == "") {
+        $errors["name"] = "Please enter your name.";
+    } elseif (strlen($name) < 2 || strlen($name) > 100) {
+        $errors["name"] = "Name must be between 2 and 100 characters.";
+    }
+
+    // check errors in phone number field
+    $phone = str_replace(array(" ", "-"), "", $phone);
+
+    if ($phone == "") {
+        $errors["phone"] = "Please enter your phone number.";
+    } elseif (!preg_match("/^(03[0-9]{9}|051[0-9]{7})$/", $phone)) {
+        $errors["phone"] = "Enter a mobile like 03001234567 or a landline like 051-1234567.";
+    }
+
+    // check errors in address field
+    if ($address == "") {
+        $errors["address"] = "Please enter your address";
+    } elseif (strlen($address) < 10 || strlen($address) > 200) {
+        $errors["address"] = "Address must be between 10 and 200 characters.";
+    }
+
+    // check errors in quantity field
+    if ($quantity == "") {
+        $errors["quantity"] = "Please enter a quantity";
+    } elseif (!ctype_digit($quantity) || $quantity < 1 || $quantity > 20) {
+        $errors["quantity"] = "Quantity must be a whole number from 1 to 20.";
+    }
+
+    // check errors in product field
+    if ($product == "") {
+        $errors["product"] = "Please choose a product from the list";
+    }
+
+    // check errors in note field
+    if (strlen($note) > 200) {
+        $errors["note"] = "Note must be 200 characters or less.";
+    }
+
+    // check errors in delivery_date field
+    if ($delivery_date == "") {
+        $errors["delivery_date"] = "Please choose a delivery date.";
+    } else {
+        $parts = explode("-", $delivery_date);   // splits 2026-12-21 into year, month, day
+
+        if (count($parts) != 3 || !checkdate((int)$parts[1], (int)$parts[2], (int)$parts[0])) {
+            $errors["delivery_date"] = "Delivery date is not a valid date.";
+        } elseif ($delivery_date < date("Y-m-d")) {
+            $errors["delivery_date"] = "Delivery date cannot be in the past.";
+        } elseif ($delivery_date > date("Y-m-d", strtotime("+7 days"))) {
+            $errors["delivery_date"] = "We take bookings up to 7 days ahead.";
+        }
+    }
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -36,32 +121,59 @@
     </section>
 
     <section class="form-container">
+        <?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {?>
+        <p>Name: [<?php echo $name; ?>]</p>
+        <p>Phone: [<?php echo $phone; ?>]</p>
+        <p>Address: [<?php echo $address; ?>]</p>
+        <p>Product: [<?php echo $product; ?>]</p>
+        <p>Quantity: [<?php echo $quantity; ?>]</p>
+        <p>Delivery Date: [<?php echo $delivery_date; ?>]</p>
+        <p>Note: [<?php echo $note; ?>]</p>
+        <?php  }?>
         <form action="./bookings.php" method="post" class="booking-form">
             <div class="form-group">
                 <label for="name" class="control-label">Full Name</label>
                 <div class="control-group">
-                    <input type="text" id="name" name="name" class="form-control" placeholder="Full Name">
+                    <input type="text" id="name" name="name"
+                        value="<?php echo keep_text($name) ?>"
+                        class="form-control" placeholder="Full Name">
+                    <?php if (isset($errors["name"])) { ?>
+                    <span class="error">
+                        <?php echo $errors["name"]; ?>
+                    </span>
+                    <?php } ?>
                 </div>
             </div>
 
             <div class="form-group">
                 <label for="phone" class="control-label">Phone Number</label>
                 <div class="control-group">
-                    <input type="text" id="phone" name="phone" class="form-control" placeholder="03001234567">
+                    <input type="text" id="phone" name="phone" class="form-control" placeholder="03001234567"
+                        value="<?php echo keep_text($phone); ?>">
+                    <?php if (isset($errors["phone"])) { ?>
+                    <span
+                        class="error"><?php echo $errors["phone"]; ?></span>
+                    <?php } ?>
                 </div>
             </div>
 
             <div class="form-group">
                 <label for="address" class="control-label">Delivery Address</label>
                 <div class="control-group">
-                    <input type="text" id="address" name="address" class="form-control" placeholder="Delivery Address">
+                    <input type="text" id="address" name="address" class="form-control" placeholder="Delivery Address"
+                        value="<?php echo keep_text($address); ?>">
+                    <?php if (isset($errors["address"])) { ?>
+                    <span
+                        class="error"><?php echo $errors["address"]; ?></span>
+                    <?php } ?>
                 </div>
             </div>
 
             <div class="form-group">
                 <label for="product" class="control-label">Product</label>
                 <div class="control-group">
-                    <select id="product" name="product" class="form-control select" >
+                    <select id="product" name="product" class="form-control select">
                         <option value="">-- Choose a product --</option>
                         <option>Chocolate Fudge Cake</option>
                         <option>Vanilla Birthday Cake</option>
@@ -76,27 +188,47 @@
                         <option>Butter Cookies (box of 12)</option>
                         <option>Chocolate Chip Cookies (6 pcs)</option>
                     </select>
+                    <?php if (isset($errors["product"])) { ?>
+                    <span
+                        class="error"><?php echo $errors["product"]; ?></span>
+                    <?php } ?>
                 </div>
             </div>
-            
+
             <div class="form-group">
                 <label for="quantity" class="control-label">Quantity</label>
                 <div class="control-group">
-                    <input type="number" id="quantity" name="quantity" class="form-control" placeholder="Select Quantity">
+                    <input type="number" id="quantity" name="quantity" class="form-control"
+                        placeholder="Select Quantity"
+                        value="<?php echo keep_text($quantity); ?>">
+                    <?php if (isset($errors["quantity"])) { ?>
+                    <span
+                        class="error"><?php echo $errors["quantity"]; ?></span>
+                    <?php } ?>
                 </div>
             </div>
-            
+
             <div class="form-group">
                 <label for="delivery_date" class="control-label">Delivery Date</label>
                 <div class="control-group">
-                    <input type="date" id="delivery_date" name="delivery_date" class="form-control">
+                    <input type="date" id="delivery_date" name="delivery_date" class="form-control"
+                        value="<?php echo keep_text($delivery_date); ?>">
+                    <?php if (isset($errors["delivery_date"])) { ?>
+                    <span
+                        class="error"><?php echo $errors["delivery_date"]; ?></span>
+                    <?php } ?>
                 </div>
             </div>
-            
+
             <div class="form-group">
                 <label for="note" class="control-label">Note (Optional)</label>
                 <div class="control-group">
-                    <textarea name="note" id="note" class="form-control" placeholder="Write your special instructions if any . ."></textarea>
+                    <textarea name="note" id="note" class="form-control"
+                        placeholder="Write your special instructions if any . ."><?php echo keep_text($note); ?></textarea>
+                    <?php if (isset($errors["note"])) { ?>
+                    <span
+                        class="error"><?php echo $errors["note"]; ?></span>
+                    <?php } ?>
                 </div>
             </div>
 
