@@ -27,6 +27,26 @@ Golden_Crust_Bakery/
     ├── bookings.php
     ├── confirmation.php
     ├── db.php
-    ├── css/
-    └── resources/
+    ├── css/style.css
+    └── resources/[site images]
 ```
+
+## Database schema
+
+Database: `golden_crust_bakery`
+Table: `tbl_bookings`
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | INT | Primary key, auto-increment. This is the order number |
+| `customer_name` | VARCHAR(100) | Required |
+| `phone` | VARCHAR(11) | Required, saved without spaces or hyphens |
+| `delivery_address` | VARCHAR(200) | Required |
+| `product` | VARCHAR(100) | Required, must be a product from the menu |
+| `quantity` | INT | Required, 1 to 20 |
+| `delivery_date` | DATE | Required, today up to 7 days ahead |
+| `note` | VARCHAR(200) | Optional, stored as NULL when empty |
+| `status` | VARCHAR(20) | Defaults to `Pending` |
+| `created_at` | TIMESTAMP | Filled in automatically with the current time |
+
+The full SQL is in `database/schema.sql`.
