@@ -50,3 +50,29 @@ Table: `tbl_bookings`
 | `created_at` | TIMESTAMP | Filled in automatically with the current time |
 
 The full SQL is in `database/schema.sql`.
+
+## Task 2: Booking form requirements
+
+| # | Requirement | Status | Where |
+|---|---|---|---|
+| 1 | Booking page with name, phone, delivery address, product, quantity, delivery date and note | ✅ Done | `site/bookings.php` |
+| 2 | Validate every field on the server | ✅ Done | `site/bookings.php` |
+| 3 | Show clear error messages next to the wrong field | ✅ Done | `site/bookings.php` |
+| 4 | Save valid orders into a MySQL table | ✅ Done | `tbl_bookings` |
+| 5 | Use PHP with PDO and prepared statements | ✅ Done | `site/db.php`, `site/bookings.php` |
+| 6 | Confirmation page with the order number | ✅ Done | `site/confirmation.php` |
+| 7 | All orders are test data | ✅ Done | Entered manually |
+| 8 | Setup steps and database schema in the README | ✅ Done | This file, `database/schema.sql` |
+| 9 | Short demo link or screen recording | ⏳ Pending | To be added with the final project |
+
+## Validation rules
+
+| Field | Rule |
+|---|---|
+| Full name | Required, 2 to 100 characters |
+| Phone | Required. Mobile (03 followed by 9 digits) or Rawalpindi landline (051 followed by 7 digits). Spaces and hyphens are removed before checking |
+| Delivery address | Required, 10 to 200 characters |
+| Product | Required, chosen from the list |
+| Quantity | Required, whole number from 1 to 20 |
+| Delivery date | Required, a real date, not in the past, up to 7 days ahead |
+| Note | Optional, up to 200 characters |
