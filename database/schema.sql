@@ -14,7 +14,7 @@ CREATE TABLE IF NOT EXISTS `tbl_bookings` (
   `quantity` int(11) NOT NULL,
   `delivery_date` date NOT NULL,
   `note` varchar(200) DEFAULT NULL,
-  `status` varchar(20) NOT NULL DEFAULT 'Pending',
+  `status` varchar(20) NOT NULL DEFAULT 'New',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -27,3 +27,5 @@ CREATE TABLE IF NOT EXISTS tbl_staff (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id)
 ) ENGINE = InnoDB;
+
+-- ########################################################################
