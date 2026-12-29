@@ -76,3 +76,22 @@ The full SQL is in `database/schema.sql`.
 | Quantity | Required, whole number from 1 to 20 |
 | Delivery date | Required, a real date, not in the past, up to 7 days ahead |
 | Note | Optional, up to 200 characters |
+
+## Staff login and admin page
+
+- Staff log in at `site/login.php`. One staff account is stored in `tbl_staff`, and the password is saved with `password_hash()`.
+- `site/admin.php` only opens after login. Visitors without a session are sent to the login page.
+- The admin page lists all bookings, newest first.
+- The search box finds bookings by customer name or phone number.
+- A status dropdown on each row sets the order to **New**, **Preparing** or **Delivered**.
+- Staff can log out with the Logout link.
+
+The staff username and password are not stored in this repository.
+
+## Order statuses
+
+| Status | Meaning |
+|---|---|
+| New | Order received, default for every booking |
+| Preparing | The bakery is making the order |
+| Delivered | The order has been delivered |
