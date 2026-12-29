@@ -2,9 +2,12 @@
 Golden Crust Bakery in Rawalpindi takes delivery orders by phone and WhatsApp and writes them in a notebook. Orders get missed and the owner can't see daily bookings. This site lets customers view the menu and book online, and staff log in to view and update orders stored in MySQL.
 Note: All product names and prices are sample data
 
-## Live link
-Live site: https://goldencrustbakery.infinityfreeapp.com
-Demo Video: https://drive.google.com/file/d/170ZM4p0R-XRnfPuyk-DkcxCGjGjj7eG3/view?usp=sharing
+## Live Demo
+- Demo Video: https://drive.google.com/file/d/170ZM4p0R-XRnfPuyk-DkcxCGjGjj7eG3/view?usp=sharing
+- Live site: https://goldencrustbakery.infinityfreeapp.com
+- Booking page: https://goldencrustbakery.infinityfreeapp.com/bookings.php
+- Staff login: https://goldencrustbakery.infinityfreeapp.com/login.php
+- Hosted on InfinityFree (free PHP and MySQL hosting). All orders are test data.
 
 **Note:** Chrome may show a "Dangerous site" warning on this free-host address.
 This is an automatic Google flag on a new free subdomain with a login form.
@@ -104,12 +107,3 @@ The staff username and password are not stored in this repository.
 | Preparing | The bakery is making the order |
 | Delivered | The order has been delivered |
 
-## Live demo
-
-- Live site: https://goldencrustbakery.infinityfreeapp.com/index.php
-- Booking page: https://goldencrustbakery.infinityfreeapp.com/bookings.php
-- Staff login: https://goldencrustbakery.infinityfreeapp.com/login.php
-
-- Staff login details are shared privately with the reviewer and are not stored in this repository.
-
-- Hosted on InfinityFree (free PHP and MySQL hosting). All orders are test data.
