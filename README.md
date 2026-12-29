@@ -98,10 +98,10 @@ The staff username and password are not stored in this repository.
 
 ## Live demo
 
-Live site: https://goldencrustbakery.infinityfreeapp.com/index.php
-Booking page: https://goldencrustbakery.infinityfreeapp.com/bookings.php
-Staff login: https://goldencrustbakery.infinityfreeapp.com/login.php
+- Live site: https://goldencrustbakery.infinityfreeapp.com/index.php
+- Booking page: https://goldencrustbakery.infinityfreeapp.com/bookings.php
+- Staff login: https://goldencrustbakery.infinityfreeapp.com/login.php
 
-Staff login details are shared privately with the reviewer and are not stored in this repository.
+- Staff login details are shared privately with the reviewer and are not stored in this repository.
 
-Hosted on InfinityFree (free PHP and MySQL hosting). All orders are test data.
+- Hosted on InfinityFree (free PHP and MySQL hosting). All orders are test data.
