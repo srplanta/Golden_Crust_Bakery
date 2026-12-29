@@ -410,4 +410,11 @@ body {
     .control-group {
         width: 100%;
     }
+
+    .mini-form {
+        width: 50%;
+        /* align-self: safe; */
+        /* justify-self: center; */
+        margin: auto;
+    }
 }
