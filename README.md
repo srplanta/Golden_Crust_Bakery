@@ -2,6 +2,13 @@
 Golden Crust Bakery in Rawalpindi takes delivery orders by phone and WhatsApp and writes them in a notebook. Orders get missed and the owner can't see daily bookings. This site lets customers view the menu and book online, and staff log in to view and update orders stored in MySQL.
 Note: All product names and prices are sample data
 
+## Live link
+Live site: https://goldencrustbakery.infinityfreeapp.com
+
+**Note:** Chrome may show a "Dangerous site" warning on this free-host address.
+This is an automatic Google flag on a new free subdomain with a login form.
+It is my own test project. 
+
 ## Local setup
 
 This project uses PHP, MySQL and Apache, so it runs locally with XAMPP.
